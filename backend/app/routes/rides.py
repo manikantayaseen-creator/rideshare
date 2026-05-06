@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.database import SessionLocal
-from app.models import Ride
+from app.models import Ride, User
 from app.utils.dependencies import get_current_user
 
 router = APIRouter()
@@ -48,7 +48,8 @@ def get_rides(
     db: Session = Depends(get_db)
 ):
     rides = db.query(Ride).filter(
-        Ride.campus_id == current_user.campus_id
+        Ride.campus_id == current_user.campus_id,
+        Ride.creator_id != current_user.id
     ).all()
 
     result = []
@@ -73,6 +74,18 @@ def get_rides(
         result.append(data)
 
     return result
+
+@router.get("/my-rides")
+def get_my_rides(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    rides = db.query(Ride).filter(
+        Ride.creator_id == current_user.id
+    ).all()
+
+    return rides
 
 @router.post("/complete-ride")
 def complete_ride(
