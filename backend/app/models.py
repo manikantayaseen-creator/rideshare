@@ -4,6 +4,19 @@ from app.database import Base
 from datetime import datetime
 from sqlalchemy import DateTime
 
+class ChatMessage(Base):
+    __tablename__ = "chat_messages"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    ride_id = Column(Integer)
+
+    sender_id = Column(Integer)
+
+    message = Column(String)
+
+    created_at = Column(DateTime, default=datetime.utcnow)
+    
 class User(Base):
     __tablename__ = "users"
 

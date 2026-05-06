@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
 from app.routes import auth, rides, requests, ratings
+from app.routes import chat
 
 # Create all tables on startup
 Base.metadata.create_all(bind=engine)
@@ -28,6 +29,7 @@ app.include_router(auth.router)
 app.include_router(rides.router)
 app.include_router(requests.router)
 app.include_router(ratings.router)
+app.include_router(chat.router)
 
 
 @app.get("/", tags=["Health"])
