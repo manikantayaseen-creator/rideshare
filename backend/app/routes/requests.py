@@ -69,3 +69,61 @@ def update_request(
     db.commit()
 
     return {"message": f"Request {status}"}
+
+@router.get("/ride-requests")
+def get_ride_requests(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    rides = db.query(Ride).filter(
+        Ride.creator_id == current_user.id
+    ).all()
+
+    ride_ids = [ride.id for ride in rides]
+
+    requests = db.query(RideRequest).filter(
+        RideRequest.ride_id.in_(ride_ids)
+    ).all()
+
+    return requests     
+
+@router.post("/accept-request")
+def accept_request(
+    request_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    request = db.query(RideRequest).filter(
+        RideRequest.id == request_id
+    ).first()
+
+    if not request:
+        raise HTTPException(status_code=404, detail="Request not found")
+
+    request.status = "accepted"
+
+    db.commit()
+
+    return {"message": "Request accepted"}
+
+@router.post("/reject-request")
+def reject_request(
+    request_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    request = db.query(RideRequest).filter(
+        RideRequest.id == request_id
+    ).first()
+
+    if not request:
+        raise HTTPException(status_code=404, detail="Request not found")
+
+    request.status = "rejected"
+
+    db.commit()
+
+    return {"message": "Request rejected"}
