@@ -139,3 +139,36 @@ def reject_request(
     db.commit()
 
     return {"message": "Request rejected"}
+
+@router.get("/chat-access")
+def check_chat_access(
+    ride_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    ride = db.query(Ride).filter(
+        Ride.id == ride_id
+    ).first()
+
+    if not ride:
+        raise HTTPException(
+            status_code=404,
+            detail="Ride not found"
+        )
+
+    # ride creator allowed
+    if ride.creator_id == current_user.id:
+        return {"allowed": True}
+
+    # accepted requester allowed
+    request = db.query(RideRequest).filter(
+        RideRequest.ride_id == ride_id,
+        RideRequest.requester_id == current_user.id,
+        RideRequest.status == "accepted"
+    ).first()
+
+    if request:
+        return {"allowed": True}
+
+    return {"allowed": False}
