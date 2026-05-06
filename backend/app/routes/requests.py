@@ -104,6 +104,18 @@ def accept_request(
 
     request.status = "accepted"
 
+    ride = db.query(Ride).filter(
+        Ride.id == request.ride_id
+    ).first()
+
+    if ride.seats <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Ride is full"
+        )
+
+    ride.seats -= 1
+
     db.commit()
 
     return {"message": "Request accepted"}
