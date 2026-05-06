@@ -27,7 +27,7 @@ io.on("connection", (socket) => {
 
   // send message
   socket.on("send_message", (data) => {
-    io.to(data.ride_id).emit("receive_message", data);
+    io.to(data.room).emit("receive_message", data);
   });
 
   socket.on("disconnect", () => {
