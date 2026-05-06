@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+
 from app.database import Base, engine
 from app.routes import auth, rides, requests, ratings
 
@@ -43,3 +44,4 @@ def run_scheduler():
         time.sleep(300)  # every 5 minutes
 
 threading.Thread(target=run_scheduler, daemon=True).start()
+

@@ -20,6 +20,12 @@ def signup(email: str, password: str, db: Session = Depends(get_db)):
     if existing:
         raise HTTPException(status_code=400, detail="User already exists")
 
+    if len(password) > 72:
+        raise HTTPException(
+            status_code=400,
+            detail="Password too long"
+        )
+    
     hashed = hash_password(password)
 
     user = User(
