@@ -13,7 +13,9 @@ const io = new Server(server, {
     origin: "*",
   },
 });
-
+app.get("/", (req, res) => {
+  res.send("Socket server running");
+});
 // store users in rooms
 io.on("connection", (socket) => {
   console.log("User connected:", socket.id);
