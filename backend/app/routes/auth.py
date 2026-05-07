@@ -3,6 +3,11 @@ from sqlalchemy.orm import Session
 from app.database import SessionLocal
 from app.models import User
 from app.utils.security import hash_password, verify_password, create_token
+from jose import jwt, JWTError
+from fastapi.security import OAuth2PasswordBearer
+
+
+
 
 router = APIRouter()
 
@@ -58,3 +63,47 @@ def login(email: str, password: str, db: Session = Depends(get_db)):
         "message": "Login successful",
         "token": token
     }
+from fastapi.security import OAuth2PasswordBearer
+from jose import jwt, JWTError
+from fastapi import Depends, HTTPException
+from app.models import User
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
+
+SECRET_KEY = "secretkey"
+ALGORITHM = "HS256"
+
+def get_current_user(
+    token: str = Depends(oauth2_scheme),
+    db: Session = Depends(get_db)
+):
+
+    credentials_exception = HTTPException(
+        status_code=401,
+        detail="Could not validate credentials"
+    )
+
+    try:
+
+        payload = jwt.decode(
+            token,
+            SECRET_KEY,
+            algorithms=[ALGORITHM]
+        )
+
+        user_id = payload.get("user_id")
+
+        if user_id is None:
+            raise credentials_exception
+
+    except JWTError:
+        raise credentials_exception
+
+    user = db.query(User).filter(
+        User.id == user_id
+    ).first()
+
+    if user is None:
+        raise credentials_exception
+
+    return user
