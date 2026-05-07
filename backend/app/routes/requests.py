@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.database import SessionLocal
-from app.models import RideRequest, Ride
 from app.utils.dependencies import get_current_user
+from app.models import RideRequest, Ride, User
+
 
 router = APIRouter()
 
@@ -164,7 +165,7 @@ def check_chat_access(
     # accepted requester allowed
     request = db.query(RideRequest).filter(
         RideRequest.ride_id == ride_id,
-        RideRequest.requester_id == current_user.id,
+        RideRequest.user_id == current_user.id,
         RideRequest.status == "accepted"
     ).first()
 
