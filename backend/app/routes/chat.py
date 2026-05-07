@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
 from app.models import ChatMessage
-from app.routes.auth import get_current_user
+from app.utils.dependencies import get_current_user
 
 router = APIRouter()
 

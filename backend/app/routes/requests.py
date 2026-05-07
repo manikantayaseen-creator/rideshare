@@ -5,6 +5,7 @@ from app.utils.dependencies import get_current_user
 from app.models import RideRequest, Ride, User
 
 
+
 router = APIRouter()
 
 def get_db():

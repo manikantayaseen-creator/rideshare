@@ -4,6 +4,8 @@ from app.database import Base
 from datetime import datetime
 from sqlalchemy import DateTime
 
+
+
 class ChatMessage(Base):
     __tablename__ = "chat_messages"
 
