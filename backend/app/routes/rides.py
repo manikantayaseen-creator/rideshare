@@ -4,7 +4,7 @@ from app.database import SessionLocal
 from app.models import Ride, User
 from app.utils.dependencies import get_current_user
 
-router = APIRouter()
+router = APIRouter(prefix="/rides", tags=["Rides"])
 
 def get_db():
     db = SessionLocal()
@@ -42,7 +42,7 @@ def create_ride(
 
     return {"message": "Ride created"}
 
-@router.get("/rides")
+@router.get("/")
 def get_rides(
     current_user = Depends(get_current_user),
     db: Session = Depends(get_db)
