@@ -174,3 +174,27 @@ def check_chat_access(
         return {"allowed": True}
 
     return {"allowed": False}
+
+@router.get("/joined-rides")
+def get_joined_rides(
+    current_user = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+
+    requests = db.query(RideRequest).filter(
+        RideRequest.user_id == current_user.id,
+        RideRequest.status == "accepted"
+    ).all()
+
+    rides = []
+
+    for request in requests:
+
+        ride = db.query(Ride).filter(
+            Ride.id == request.ride_id
+        ).first()
+
+        if ride:
+            rides.append(ride)
+
+    return rides

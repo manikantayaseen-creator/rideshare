@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.routes import profile
 
 from app.database import Base, engine
 from app.routes import auth, rides, requests, ratings
@@ -30,6 +30,7 @@ app.include_router(rides.router)
 app.include_router(requests.router)
 app.include_router(ratings.router)
 app.include_router(chat.router)
+app.include_router(profile.router)
 
 
 @app.get("/", tags=["Health"])

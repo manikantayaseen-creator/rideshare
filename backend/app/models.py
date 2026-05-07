@@ -29,6 +29,9 @@ class User(Base):
     campus_id  = Column(Integer, nullable=False)
     student_id = Column(String, unique=True, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+    gender     = Column(String)
+    bio        = Column(String)
+    profile_picture = Column(String)
 
 class Ride(Base):
     __tablename__ = "rides"
