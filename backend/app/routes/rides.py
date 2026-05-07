@@ -105,3 +105,21 @@ def complete_ride(
     db.commit()
 
     return {"message": "Ride marked as completed"}
+
+@router.get("/{ride_id}")
+def get_single_ride(
+    ride_id: int,
+    db: Session = Depends(get_db)
+):
+
+    ride = db.query(Ride).filter(
+        Ride.id == ride_id
+    ).first()
+
+    if not ride:
+        raise HTTPException(
+            status_code=404,
+            detail="Ride not found"
+        )
+
+    return ride
