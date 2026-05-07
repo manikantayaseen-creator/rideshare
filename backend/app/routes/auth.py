@@ -18,7 +18,15 @@ def get_db():
 
 # SIGNUP
 @router.post("/signup")
-def signup(email: str, password: str, db: Session = Depends(get_db)):
+def signup(
+    name: str,
+    email: str,
+    password: str,
+    gender: str,
+    student_id: str,
+    campus_id: int,
+    db: Session = Depends(get_db)
+):
     
     # check existing user
     existing = db.query(User).filter(User.email == email).first()
@@ -33,11 +41,14 @@ def signup(email: str, password: str, db: Session = Depends(get_db)):
     
     hashed = hash_password(password)
 
-    user = User(
-        email=email,
-        password=hashed,
-        campus_id=1   # later dynamic
-    )
+   user = User(
+    name=name,
+    email=email,
+    password=hashed,
+    gender=gender,
+    student_id=student_id,
+    campus_id=campus_id
+)
 
     db.add(user)
     db.commit()
